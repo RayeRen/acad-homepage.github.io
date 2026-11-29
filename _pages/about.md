@@ -8,59 +8,44 @@ redirect_from:
   - /about.html
 ---
 
-{% if site.google_scholar_stats_use_cdn %}
-{% assign gsDataBaseUrl = "https://cdn.jsdelivr.net/gh/" | append: site.repository | append: "@" %}
-{% else %}
-{% assign gsDataBaseUrl = "https://raw.githubusercontent.com/" | append: site.repository | append: "/" %}
-{% endif %}
-{% assign url = gsDataBaseUrl | append: "google-scholar-stats/gs_data_shieldsio.json" %}
-
 <span class='anchor' id='about-me'></span>
 
-I am a Ph.D. student in the Distributed Computing Research Group ([DC@KTH](https://dcatkth.github.io/)) at the Software and Computer Systems (SCS) division within the EECS School of [KTH Royal Institute of Technology](https://www.kth.se/). My Ph.D. topic is Graph Representation Learning in Graph-based Machine Learning. I am interested in data science, machine learning and deep learning research and how state-of-the-art predictive and analytical models could generate value in the industry and real-world applications. Previously, I have worked on research projects in computer vision, natural language processing, reinforcement learning, distributed training, combinatorial optimizations, and graph representation learning. 
+I am a Senior AI Engineer at [Kreditz](https://kreditz.com/) in Stockholm, where I work on a PSD2 transaction categorization engine and build LLM serving, MLOps, and agentic engineering tooling. Before that, I was a Machine Learning Research Engineer at [King (Microsoft Gaming)](https://king.com/), working on player representation learning from in-game event time series. I hold a Ph.D. in Information and Communication Technology from [KTH Royal Institute of Technology](https://www.kth.se/).
 
-<!-- Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. Suspendisse condimentum, libero vel tempus mattis, risus risus vulputate libero, elementum fermentum mi neque vel nisl. Maecenas facilisis maximus dignissim. Curabitur mattis vulputate dui, tincidunt varius libero luctus eu. Mauris mauris nulla, scelerisque eget massa id, tincidunt congue felis. Sed convallis tempor ipsum rhoncus viverra. Pellentesque nulla orci, accumsan volutpat fringilla vitae, maximus sit amet tortor. Aliquam ultricies odio ut volutpat scelerisque. Donec nisl nisl, porttitor vitae pharetra quis, fringilla sed mi. Fusce pretium dolor ut aliquam consequat. Cras volutpat, tellus accumsan mattis molestie, nisl lacus tempus massa, nec malesuada tortor leo vel quam. Aliquam vel ex consectetur, vehicula leo nec, efficitur eros. Donec convallis non urna quis feugiat.
+My work spans time series, graph, and large language modeling, with a focus on taking models from research into production.
 
-My research interest includes neural machine translation and computer vision. I have published more than 100 papers at the top international AI conferences with total <a href='https://scholar.google.com/citations?user=DhtAFkwAAAAJ'>google scholar citations <strong><span id='total_cit'>260000+</span></strong></a> (You can also use google scholar badge <a href='https://scholar.google.com/citations?user=DhtAFkwAAAAJ'><img src="https://img.shields.io/endpoint?url={{ url | url_encode }}&logo=Google%20Scholar&labelColor=f6f6f6&color=9cf&style=flat&label=citations"></a>). -->
+# 💼 Experience
 
+**Kreditz** — Senior AI Engineer, *Oct 2025 – Present*
+- Drive the design and delivery of a new PSD2 transaction categorization engine together with the team, built test-first with agentic coding and featuring a multi-country framework and a CI quality gate that benchmarks every change.
+- Designed and deployed production LLM serving on AWS Bedrock with model allowlisting and audit controls, plus a self-hosted LLM package compatible with the OpenAI and Anthropic APIs.
+- Built an agent pipeline that implements tickets test-first in isolated worktrees, has a second agent review the change, and opens draft PRs.
+- Designed and implemented an end-to-end MLOps pipeline on SageMaker for credit scoring.
 
-<!-- # 🔥 News
-- *2022.02*: &nbsp;🎉🎉 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
-- *2022.02*: &nbsp;🎉🎉 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.  -->
+**King (Microsoft Gaming)** — Machine Learning Research Engineer, *Sep 2024 – Oct 2025*
+- Developed end-to-end player representation learning from in-game event time series, with a time series model that clearly outperformed the production baseline.
+- Researched eye tracking for player experience, Transformer pooling methods, event stream modeling, and continuous-time dynamic graphs.
 
-# 📝 Publications 
+**King (Microsoft Gaming)** — Machine Learning Research Engineer Intern, *May 2023 – Dec 2023*
+- Modeled users with Transformer architectures and large language models, and studied when tabular Transformers outperform tree-based boosting models.
 
-<!-- <div class='paper-box'><div class='paper-box-image'><div><div class="badge">CVPR 2016</div><img src='images/500x300.png' alt="sym" width="100%"></div></div>
-<div class='paper-box-text' markdown="1"> -->
+**Generalized Intelligence** — Machine Learning Engineer Intern, *Feb 2017 – Aug 2017*
+- Delivered industrial computer vision projects (image classification, object detection) for customers.
 
-<!-- [Google Scholar](https://scholar.google.com/citations?user=SCHOLAR_ID) -->
+# 📝 Publications
+
 [Google Scholar](https://scholar.google.com/citations?user=Jb43QIIAAAAJ&hl=en)
 
-<!-- [Deep Residual Learning for Image Recognition](https://openaccess.thecvf.com/content_cvpr_2016/papers/He_Deep_Residual_Learning_CVPR_2016_paper.pdf)
+- [Towards Unified Approaches in Self-Supervised Event Stream Modeling: Progress and Prospects](https://arxiv.org/abs/2502.04899). Journal of Artificial Intelligence Research (**JAIR 2026**).
+- [Frequency Matters: When Time Series Foundation Models Fail Under Spectral Shift](https://arxiv.org/abs/2602.17568). AI4TS workshop, **AAAI 2026**.
+- [Pool Me Wisely: On the Effect of Pooling in Transformer-Based Models](https://arxiv.org/abs/2510.03339). **NeurIPS 2025**.
+- [Expressivity of Representation Learning on Continuous-Time Dynamic Graphs: An Information-Flow Centric Review](https://arxiv.org/abs/2412.03783). Transactions on Machine Learning Research (**TMLR 2025**).
+- [Be Wary of Your Time Series Preprocessing](https://arxiv.org/abs/2511.05619). BERT²S workshop, **NeurIPS 2025**.
+- [Understanding Players as if They Are Talking to the Game in a Customized Language: A Pilot Study](https://aclanthology.org/2024.customnlp4u-1.5/). CustomNLP4U workshop, **EMNLP 2024**.
+- [Mind the Data, Measuring the Performance Gap Between Tree Ensembles and Deep Learning on Tabular Data](https://link.springer.com/chapter/10.1007/978-3-031-58547-0_6). **IDA 2024**.
 
-**Kaiming He**, Xiangyu Zhang, Shaoqing Ren, Jian Sun
-
-[**Project**](https://scholar.google.com/citations?view_op=view_citation&hl=zh-CN&user=DhtAFkwAAAAJ&citation_for_view=DhtAFkwAAAAJ:ALROH1vI_8AC) <strong><span class='show_paper_citations' data='DhtAFkwAAAAJ:ALROH1vI_8AC'></span></strong>
-- Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
-</div>
-</div>
-
-- [Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet](https://github.com), A, B, C, **CVPR 2020** -->
-
-<!-- # 🎖 Honors and Awards
-- *2021.10* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
-- *2021.09* Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.  -->
-
-# 📖 Educations
-- *2019.07 - (now)*, Ph.D. Student at KTH Royal Institute of Technology.
-- *2018.09 - 2019.06*, Master Student at KTH Royal Institute of Technology. 
-- *2017.09 - 2019.07*, Master Student at Eindhoven University of Technology (TU/e). 
-
-
-<!-- # 💬 Invited Talks
-- *2021.06*, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet. 
-- *2021.03*, Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus ornare aliquet ipsum, ac tempus justo dapibus sit amet.  \| [\[video\]](https://github.com/) -->
-
-# 💻 Internships
-<!-- - *2019.05 - 2020.02*, [Lorem](https://github.com/), China. -->
-- *2023.05 - 2023.12*, [King](https://king.com/), Stockholm, Sweden.
+# 📖 Education
+- *2019 – 2024*, Ph.D. in Information and Communication Technology, KTH Royal Institute of Technology. Worked on the EU project ExtremeEarth, applying machine learning to remote sensing and earth analytics.
+- *2018 – 2019*, M.Sc. in Data Science (EIT Digital double degree), KTH Royal Institute of Technology.
+- *2017 – 2018*, M.Sc. in Data Science, cum laude (EIT Digital double degree), Eindhoven University of Technology.
+- *2013 – 2017*, Bachelor in Software Engineering, Nankai University.

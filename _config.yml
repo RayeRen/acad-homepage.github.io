@@ -8,7 +8,7 @@
 # Site Settings
 title                    : "tzwg personal page"
 description              : "Tianze Wang's personal page"
-repository               : "RayeRen/acad-homepage.github.io"
+repository               : "tzwg/tzwg.github.io"
 google_scholar_stats_use_cdn : true
 
 # google analytics
@@ -23,12 +23,12 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 author:
   name             : "Tianze Wang"
   avatar           : "images/tzwg_profile.jpg"
-  bio              : "KTH Royal Institute of Technology"
+  bio              : "Senior AI Engineer at Kreditz"
   location         : "Stockholm, Sweden"
   employer         :
   pubmed           : 
   googlescholar    : "https://scholar.google.com/citations?user=Jb43QIIAAAAJ&hl=en"
-  email            : "tianzew@kth.se"
+  email            : "wtianzew@outlook.com"
   researchgate     :  # e.g., "https://www.researchgate.net/profile/yourprofile"
   uri              :
   bitbucket        :
@@ -37,7 +37,7 @@ author:
   flickr           :
   facebook         :
   foursquare       :
-  github           : # e.g., "github username"
+  github           : "tzwg"
   google_plus      :
   keybase          :
   instagram        :
