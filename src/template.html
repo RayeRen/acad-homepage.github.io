@@ -276,7 +276,7 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
     <section id="about" class="about" aria-labelledby="about-h">
       <h2 id="about-h">About</h2>
       <p><em>Xin chào</em>, hello! I'm a Ph.D. student in Computer Science at the <img class="logo" src="images/ucf.png" alt="" width="20" height="20">University of Central Florida, advised by <a href="https://42shawn.github.io">Prof. Yuzhang Shang</a>. I received my bachelor's degree from <img class="logo" src="images/msu.png" alt="" width="17" height="20">Michigan State University with three majors and a 3.97 / 4.0 GPA, where I worked with <a href="https://www.egr.msu.edu/~yukong/">Prof. Yu Kong</a> and <a href="https://jackyfl.github.io/">Yifan Li</a> on embodied question answering, vision-language models and human behavior understanding.</p>
-      <p>My research makes embodied AI efficient enough to run on real robots, across vision-language navigation, world action models and humanoids (see the <a href="#roadmap">roadmap</a>). I'm open to collaborations and 2027 research internships, so feel free to <a href="mailto:anh.dao@ucf.edu">email me</a>.</p>
+      <p>My research makes embodied AI efficient enough to run on real robots, across vision-language navigation, world action models, agentic robot planners and humanoids (see the <a href="#roadmap">roadmap</a>). I'm open to collaborations and 2027 research internships, so feel free to <a href="mailto:anh.dao@ucf.edu">email me</a>.</p>
     </section>
 
     <section id="news" aria-labelledby="news-h">
@@ -341,10 +341,10 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
   <main id="view-roadmap" hidden>
     <section aria-labelledby="rm-h">
       <h2 id="rm-h">Roadmap</h2>
-      <p class="rm-intro">One robot, three abilities. My work moved from how agents perceive space, to how they navigate by language, to how they act through world action models, with efficiency as the constraint throughout. Hover a part of the robot, or select a paper to open it.</p>
+      <p class="rm-intro">One robot, three abilities. My work moved from how agents perceive space, to how they navigate by language, to how they act through world action models and agentic planners, with efficiency as the constraint throughout. Hover a part of the robot, or select a paper to open it.</p>
 
       <div class="figure">
-        <svg class="robot" id="robot" viewBox="70 10 820 466" role="group" aria-label="Humanoid robot. Head: perception papers. Legs: navigation papers. Arms: world action model papers. Core: efficiency papers. Select a part to highlight its papers in the stages below.">
+        <svg class="robot" id="robot" viewBox="70 10 820 466" role="group" aria-label="Humanoid robot. Head: perception papers. Legs: navigation papers. Arms: world action model and robot planner papers. Core: efficiency papers. Select a part to highlight its papers in the stages below.">
           <defs>
             <linearGradient id="metal" x1="0" x2="1" y1="0" y2="0.3">
               <stop class="g1" offset="0"/><stop class="g2" offset=".6"/><stop class="g3" offset="1"/>
@@ -387,9 +387,10 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
             <g class="co" data-part="arms">
               <path class="lead-line" d="M572 292 L596 358 H614"/><circle class="dot" cx="614" cy="358" r="3"/>
               <text class="t1" x="626" y="340">ARMS · ACT</text>
-              <text class="t2" x="626" y="363">World action models</text>
+              <text class="t2" x="626" y="363">World action models and planners</text>
               <a href="#p-loopedwam"><text class="pp" x="626" y="389">LoopedWAM <tspan>arXiv 2026</tspan></text></a>
-              <text class="pn" x="626" y="411">Real-robot results on an AgileX PiPER arm</text>
+              <a href="#p-robo-mopd"><text class="pp" x="626" y="411">Robo-MOPD <tspan>arXiv 2026</tspan></text></a>
+              <text class="pn" x="626" y="433">Real-robot results on an AgileX PiPER arm</text>
             </g>
           </g>
 
@@ -483,12 +484,11 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
 
       <div class="stages" id="stages">
         <article class="stage" data-part="head">
-          <p class="num mono">Stage I</p><h3>Perceive</h3><p class="yrs">2024 – 2026</p>
+          <p class="num mono">Stage I</p><h3>Perceive</h3><p class="yrs">2024 – 2025</p>
           <ul>
             <li data-parts="head"><a href="#p-faba">FABA</a><span>ECCV 2024</span></li>
             <li data-parts="head"><a href="#p-industryeqa">IndustryEQA</a><span>NeurIPS 2025</span></li>
             <li data-parts="head"><a href="#p-industrynav">IndustryNav</a><span>arXiv 2025</span></li>
-            <li data-parts="head"><a href="#p-forces">Beyond Motion Pattern</a><span>CVPRW 2026</span></li>
           </ul>
         </article>
         <article class="stage" data-part="legs">
@@ -505,6 +505,7 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
           <p class="num mono">Stage III</p><h3>Act</h3><p class="yrs">2026 – now</p>
           <ul>
             <li data-parts="arms core"><a href="#p-loopedwam">LoopedWAM</a><span>arXiv 2026</span></li>
+            <li data-parts="arms"><a href="#p-robo-mopd">Robo-MOPD</a><span>arXiv 2026</span></li>
           </ul>
         </article>
         <article class="stage next">
