@@ -27,6 +27,7 @@ HOME = {
 # ---------------------------------------------------------------- news
 # (month, html text). Newest first.
 NEWS = [
+    ("Nov 2026", 'Released <a href="#p-robo-mopd">Robo-MOPD</a> on arXiv: one generalist agentic robot planner distilled on-policy from domain specialists.'),
     ("Nov 2026", 'Released <a href="#p-glancenav">GlanceNav</a> on arXiv: streaming memory and counterfactual rewind for vision-and-language navigation.'),
     ("Nov 2026", 'Released <a href="#p-loopedwam">LoopedWAM</a> on arXiv, with code and model weights.'),
     ("Oct 2026", 'Two papers accepted to <b>Humanoids 2026</b>: <a href="#p-humanoidvln">HumanoidVLN</a> and <a href="#p-openbelief-nav">OpenBelief-Nav</a>.'),
@@ -34,7 +35,6 @@ NEWS = [
     ("Sep 2026", 'Released <a href="#p-adageovln">AdaGeoVLN</a> on arXiv.'),
     ("Aug 2026", 'Started my Ph.D. at the University of Central Florida with Prof. Yuzhang Shang.'),
     ("Jun 2026", '9th place of 62 teams in the LeHome Challenge (online simulation round) at <b>ICRA 2026</b>.'),
-    ("2026", '<a href="#p-forces">Beyond Motion Pattern</a> accepted to a <b>CVPR 2026</b> workshop.'),
     ("Dec 2025", 'Graduated from Michigan State University and received the College of Engineering Inclusive Excellence Award.'),
     ("Sep 2025", '<a href="#p-industryeqa">IndustryEQA</a> accepted to <b>NeurIPS 2025</b>.'),
     ("Aug 2025", '3rd place in the Visual Quality Comparison for LMMs Challenge at <b>ICCV 2025</b>.'),
@@ -65,6 +65,12 @@ PAPERS = [
          tldr="Spatial and trajectory guidance used only during training, so the navigator runs alone at inference: 71% less peak memory and 2.1x faster steps than JanusVLN.",
          links=[("project page", "https://stagevln.github.io/"), ("arXiv", "https://arxiv.org/abs/2610.05664"), ("code", "https://github.com/StageVLN/StageVLN")],
          bib=("article", "dao2026stagevln", "journal", "arXiv preprint arXiv:2610.05664")),
+    dict(year=2026, key="robo-mopd", short="Robo-MOPD", part="arms", status="preprint", venue="arXiv 2026",
+         title="Generalizing Agentic Robotics via Multi-Teacher On-Policy Distillation",
+         authors=["Xinxin Liu", "Anh Dao", "Wenrui Bao", "Rafid Ahmed", "Bingxin Xu", "Ming Li", "Chen Chen", "Yuzhang Shang"],
+         tldr="Robo-MOPD distills frozen domain specialists into one 9B agentic robot planner on its own closed-loop rollouts: 58.9% average success on LIBERO-PRO and RoboCasa365, above weight merging, specialist SFT and multi-domain online RL.",
+         links=[("arXiv", "https://arxiv.org/abs/2611.30997")],
+         bib=("article", "liu2026robomopd", "journal", "arXiv preprint arXiv:2611.30997")),
     dict(year=2026, key="humanoidvln", part="legs", status="accepted", venue="Humanoids 2026",
          title="HumanoidVLN: A Physics-Grounded Simulator and Benchmark for Vision-Language Navigation Across Diverse Humanoid Embodiments",
          authors=["Quan-Dung Pham*", "Anh Dao*", "The-Anh Nguyen*", "Minh Nguyen-Dinh*", "Phuong Nam Dang*", "Tri Pham", "Hung Tran", "Bach Dao", "Tuyen P. Le", "Truong Nguyen", "Quan Nguyen"],
@@ -83,12 +89,6 @@ PAPERS = [
          tldr="Fuses geometry features from several depths of a frozen geometry model and keeps only the most useful ones in a fixed memory budget, from a single RGB stream.",
          links=[("project page", "https://humanoid-research.github.io/adageovln/"), ("arXiv", "https://arxiv.org/abs/2609.18789")],
          bib=("article", "pham2026adageovln", "journal", "arXiv preprint arXiv:2609.18789")),
-    dict(year=2026, key="forces", part="head", status="accepted", venue="CVPR Workshops 2026", lead=True,
-         title="Beyond Motion Pattern: An Empirical Study of Physical Forces for Human Motion Understanding",
-         authors=["Anh Dao*", "Manh Tran*", "Yufei Zhang", "Xiaoming Liu", "Zijun Cui"],
-         tldr="Adds estimated physical forces to motion-only models and measures the effect on gait recognition, action recognition and video captioning.",
-         links=[("arXiv", "https://arxiv.org/abs/2512.20451")],
-         bib=("inproceedings", "dao2026beyond", "booktitle", "IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)")),
     # ---------- 2025 ----------
     dict(year=2025, key="industryeqa", part="head", status="accepted", venue="NeurIPS 2025",
          title="IndustryEQA: Pushing the Frontiers of Embodied Question Answering in Industrial Scenarios",
@@ -135,6 +135,8 @@ def authors_html(names):
 
 
 def short_name(p):
+    if p.get("short"):
+        return p["short"]
     m = re.match(r"^([^:]{2,24}):", p["title"])
     return m.group(1) if m else p["title"]
 

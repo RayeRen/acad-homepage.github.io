@@ -276,12 +276,13 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
     <section id="about" class="about" aria-labelledby="about-h">
       <h2 id="about-h">About</h2>
       <p><em>Xin chào</em>, hello! I'm a Ph.D. student in Computer Science at the <img class="logo" src="images/ucf.png" alt="" width="20" height="20">University of Central Florida, advised by <a href="https://42shawn.github.io">Prof. Yuzhang Shang</a>. I received my bachelor's degree from <img class="logo" src="images/msu.png" alt="" width="17" height="20">Michigan State University with three majors and a 3.97 / 4.0 GPA, where I worked with <a href="https://www.egr.msu.edu/~yukong/">Prof. Yu Kong</a> and <a href="https://jackyfl.github.io/">Yifan Li</a> on embodied question answering, vision-language models and human behavior understanding.</p>
-      <p>My research makes embodied AI efficient enough to run on real robots, across vision-language navigation, world action models and humanoids (see the <a href="#roadmap">roadmap</a>). I'm open to collaborations and 2027 research internships, so feel free to <a href="mailto:anh.dao@ucf.edu">email me</a>.</p>
+      <p>My research makes embodied AI efficient enough to run on real robots, across vision-language navigation, world action models, agentic robot planners and humanoids (see the <a href="#roadmap">roadmap</a>). I'm open to collaborations and 2027 research internships, so feel free to <a href="mailto:anh.dao@ucf.edu">email me</a>.</p>
     </section>
 
     <section id="news" aria-labelledby="news-h">
       <h2 id="news-h">News</h2>
       <ul class="news clip" id="news-list">
+<li><span class="when">Nov 2026</span><span class="what">Released <a href="#p-robo-mopd">Robo-MOPD</a> on arXiv: one generalist agentic robot planner distilled on-policy from domain specialists.</span></li>
 <li><span class="when">Nov 2026</span><span class="what">Released <a href="#p-glancenav">GlanceNav</a> on arXiv: streaming memory and counterfactual rewind for vision-and-language navigation.</span></li>
 <li><span class="when">Nov 2026</span><span class="what">Released <a href="#p-loopedwam">LoopedWAM</a> on arXiv, with code and model weights.</span></li>
 <li><span class="when">Oct 2026</span><span class="what">Two papers accepted to <b>Humanoids 2026</b>: <a href="#p-humanoidvln">HumanoidVLN</a> and <a href="#p-openbelief-nav">OpenBelief-Nav</a>.</span></li>
@@ -289,7 +290,6 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
 <li><span class="when">Sep 2026</span><span class="what">Released <a href="#p-adageovln">AdaGeoVLN</a> on arXiv.</span></li>
 <li><span class="when">Aug 2026</span><span class="what">Started my Ph.D. at the University of Central Florida with Prof. Yuzhang Shang.</span></li>
 <li><span class="when">Jun 2026</span><span class="what">9th place of 62 teams in the LeHome Challenge (online simulation round) at <b>ICRA 2026</b>.</span></li>
-<li><span class="when">2026</span><span class="what"><a href="#p-forces">Beyond Motion Pattern</a> accepted to a <b>CVPR 2026</b> workshop.</span></li>
 <li><span class="when">Dec 2025</span><span class="what">Graduated from Michigan State University and received the College of Engineering Inclusive Excellence Award.</span></li>
 <li><span class="when">Sep 2025</span><span class="what"><a href="#p-industryeqa">IndustryEQA</a> accepted to <b>NeurIPS 2025</b>.</span></li>
 <li><span class="when">Aug 2025</span><span class="what">3rd place in the Visual Quality Comparison for LMMs Challenge at <b>ICCV 2025</b>.</span></li>
@@ -350,6 +350,22 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
 }</pre><button class="copy-btn" type="button">Copy</button></div>
   </div>
 </article>
+<article class="paper" id="p-robo-mopd">
+  <div class="media"><div class="card" data-part="arms"><span>Robo-MOPD</span></div></div>
+  <div class="text">
+    <h4 class="ptitle"><a href="https://arxiv.org/abs/2611.30997">Generalizing Agentic Robotics via Multi-Teacher On-Policy Distillation</a></h4>
+    <p class="authors">Xinxin Liu, <b>Anh Dao</b>, Wenrui Bao, Rafid Ahmed, Bingxin Xu, Ming Li, Chen Chen, <a href="https://42shawn.github.io">Yuzhang Shang</a></p>
+    <p class="venue preprint">arXiv 2026</p>
+    <p class="links"><a href="https://arxiv.org/abs/2611.30997">arXiv</a><span class="sep">/</span><button class="bib-btn" type="button" aria-expanded="false" aria-controls="p-robo-mopd-bib">bibtex</button></p>
+    <p class="tldr">Robo-MOPD distills frozen domain specialists into one 9B agentic robot planner on its own closed-loop rollouts: 58.9% average success on LIBERO-PRO and RoboCasa365, above weight merging, specialist SFT and multi-domain online RL.</p>
+    <div class="bib" id="p-robo-mopd-bib" hidden><pre>@article{liu2026robomopd,
+  title     = {Generalizing Agentic Robotics via Multi-Teacher On-Policy Distillation},
+  author    = {Xinxin Liu and Anh Dao and Wenrui Bao and Rafid Ahmed and Bingxin Xu and Ming Li and Chen Chen and Yuzhang Shang},
+  journal   = {arXiv preprint arXiv:2611.30997},
+  year      = {2026}
+}</pre><button class="copy-btn" type="button">Copy</button></div>
+  </div>
+</article>
 <article class="paper" id="p-humanoidvln">
   <div class="media"><video muted autoplay loop playsinline preload="metadata" poster="images/humanoidvln.jpg" aria-label="Video from HumanoidVLN"><source src="images/humanoidvln.mp4" type="video/mp4"></video></div>
   <div class="text">
@@ -394,22 +410,6 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
   title     = {AdaGeoVLN: Selective Geometry Across Representation Depth and Navigation Time for Vision-Language Navigation},
   author    = {Quan-Dung Pham and Anh Dao and Danh Vinh Le and Nguyen Viet Tri Pham and The-Anh Nguyen and Zhirui Dai and Yiyu Chen and Tuyen P. Le and Truong Nguyen and Quan Nguyen},
   journal   = {arXiv preprint arXiv:2609.18789},
-  year      = {2026}
-}</pre><button class="copy-btn" type="button">Copy</button></div>
-  </div>
-</article>
-<article class="paper lead" id="p-forces">
-  <div class="media"><img src="images/forces.jpg" alt="Figure from Beyond Motion Pattern" loading="lazy" width="960" height="600"></div>
-  <div class="text">
-    <h4 class="ptitle"><a href="https://arxiv.org/abs/2512.20451">Beyond Motion Pattern: An Empirical Study of Physical Forces for Human Motion Understanding</a></h4>
-    <p class="authors"><b>Anh Dao</b><sup>*</sup>, Manh Tran<sup>*</sup>, Yufei Zhang, Xiaoming Liu, <a href="https://zijunjkl.github.io/">Zijun Cui</a></p>
-    <p class="venue accepted">CVPR Workshops 2026</p>
-    <p class="links"><a href="https://arxiv.org/abs/2512.20451">arXiv</a><span class="sep">/</span><button class="bib-btn" type="button" aria-expanded="false" aria-controls="p-forces-bib">bibtex</button></p>
-    <p class="tldr">Adds estimated physical forces to motion-only models and measures the effect on gait recognition, action recognition and video captioning.</p>
-    <div class="bib" id="p-forces-bib" hidden><pre>@inproceedings{dao2026beyond,
-  title     = {Beyond Motion Pattern: An Empirical Study of Physical Forces for Human Motion Understanding},
-  author    = {Anh Dao and Manh Tran and Yufei Zhang and Xiaoming Liu and Zijun Cui},
-  booktitle = {IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)},
   year      = {2026}
 }</pre><button class="copy-btn" type="button">Copy</button></div>
   </div>
@@ -528,10 +528,10 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
   <main id="view-roadmap" hidden>
     <section aria-labelledby="rm-h">
       <h2 id="rm-h">Roadmap</h2>
-      <p class="rm-intro">One robot, three abilities. My work moved from how agents perceive space, to how they navigate by language, to how they act through world action models, with efficiency as the constraint throughout. Hover a part of the robot, or select a paper to open it.</p>
+      <p class="rm-intro">One robot, three abilities. My work moved from how agents perceive space, to how they navigate by language, to how they act through world action models and agentic planners, with efficiency as the constraint throughout. Hover a part of the robot, or select a paper to open it.</p>
 
       <div class="figure">
-        <svg class="robot" id="robot" viewBox="70 10 820 466" role="group" aria-label="Humanoid robot. Head: perception papers. Legs: navigation papers. Arms: world action model papers. Core: efficiency papers. Select a part to highlight its papers in the stages below.">
+        <svg class="robot" id="robot" viewBox="70 10 820 466" role="group" aria-label="Humanoid robot. Head: perception papers. Legs: navigation papers. Arms: world action model and robot planner papers. Core: efficiency papers. Select a part to highlight its papers in the stages below.">
           <defs>
             <linearGradient id="metal" x1="0" x2="1" y1="0" y2="0.3">
               <stop class="g1" offset="0"/><stop class="g2" offset=".6"/><stop class="g3" offset="1"/>
@@ -574,9 +574,10 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
             <g class="co" data-part="arms">
               <path class="lead-line" d="M572 292 L596 358 H614"/><circle class="dot" cx="614" cy="358" r="3"/>
               <text class="t1" x="626" y="340">ARMS · ACT</text>
-              <text class="t2" x="626" y="363">World action models</text>
+              <text class="t2" x="626" y="363">World action models and planners</text>
               <a href="#p-loopedwam"><text class="pp" x="626" y="389">LoopedWAM <tspan>arXiv 2026</tspan></text></a>
-              <text class="pn" x="626" y="411">Real-robot results on an AgileX PiPER arm</text>
+              <a href="#p-robo-mopd"><text class="pp" x="626" y="411">Robo-MOPD <tspan>arXiv 2026</tspan></text></a>
+              <text class="pn" x="626" y="433">Real-robot results on an AgileX PiPER arm</text>
             </g>
           </g>
 
@@ -670,12 +671,11 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
 
       <div class="stages" id="stages">
         <article class="stage" data-part="head">
-          <p class="num mono">Stage I</p><h3>Perceive</h3><p class="yrs">2024 – 2026</p>
+          <p class="num mono">Stage I</p><h3>Perceive</h3><p class="yrs">2024 – 2025</p>
           <ul>
             <li data-parts="head"><a href="#p-faba">FABA</a><span>ECCV 2024</span></li>
             <li data-parts="head"><a href="#p-industryeqa">IndustryEQA</a><span>NeurIPS 2025</span></li>
             <li data-parts="head"><a href="#p-industrynav">IndustryNav</a><span>arXiv 2025</span></li>
-            <li data-parts="head"><a href="#p-forces">Beyond Motion Pattern</a><span>CVPRW 2026</span></li>
           </ul>
         </article>
         <article class="stage" data-part="legs">
@@ -692,6 +692,7 @@ footer { margin-top: 20px; border-top: 1px solid var(--line); padding: 20px 0 40
           <p class="num mono">Stage III</p><h3>Act</h3><p class="yrs">2026 – now</p>
           <ul>
             <li data-parts="arms core"><a href="#p-loopedwam">LoopedWAM</a><span>arXiv 2026</span></li>
+            <li data-parts="arms"><a href="#p-robo-mopd">Robo-MOPD</a><span>arXiv 2026</span></li>
           </ul>
         </article>
         <article class="stage next">
