@@ -29,7 +29,7 @@ redirect_from:
 
 
 # 🔥 News
-- 2026.12: &nbsp;🎉🎉 One Paper was accepted by TGRS 2026. 
+- 2026.12: &nbsp;🎉🎉 One Paper was accepted by IEEE TGRS 2026. 
 
 - 2026.10: &nbsp;🎉🎉 [Orbit-Planner](https://github.com/ZhijianLi2003/Orbit_Planner) received the **"Best Oral Presentation Award"** at IEEE AP-GARSS 2026.
 
@@ -66,32 +66,18 @@ redirect_from:
     <span class="publication-year" aria-hidden="true">2026</span>
     <h3 class="publication-title">DisasterAgent: An Evidence-Driven Agent for Verifiable Disaster Report Generation From Remote Sensing Imagery</h3>
     <p class="publication-authors"><strong><u>Zhijian Li</u></strong>, Jiawei Song, Chao Ren, Yidan Zhang, Peijin Wang, Xian Sun, Kun Fu</p>
-    <p class="publication-venue"><em>IEEE Transactions on Geoscience and Remote Sensing(TGRS)</em>, 2026</p>
+    <p class="publication-venue"><em>IEEE Transactions on Geoscience and Remote Sensing (TGRS)</em>, 2026</p>
     <nav class="publication-links" aria-label="DisasterAgent resources">
-      <button class="publication-button" type="button" aria-expanded="false" aria-controls="orbit-planner-abstract">Abstract</button>
+      <button class="publication-button" type="button" aria-expanded="false" aria-controls="disasteragent-abstract">Abstract</button>
       <a class="publication-button" href="https://arxiv.org/abs/2611.13776" target="_blank" rel="noopener noreferrer">arXiv</a>
       <a class="publication-button" href="https://github.com/ZhijianLi2003/DisasterAgent" target="_blank" rel="noopener noreferrer">Code</a>
       <a class="publication-button" href="https://zhijianli2003.github.io/DisasterAgent/" target="_blank" rel="noopener noreferrer">Project Page</a>
     </nav>
-    <div class="publication-abstract" id="orbit-planner-abstract" hidden>
+    <div class="publication-abstract" id="disasteragent-abstract" hidden>
       <p>Remote sensing disaster assessment is moving from simple damage classification toward comprehensive report-level analysis. In this setting, responders need not only damage descriptions but also verifiable evidence to guide response and recovery. Recent vision-language models (VLMs) and tool-augmented agents offer strong multimodal reasoning and perception, but they struggle to provide the evidence required for high-stakes verification. To address these limitations, we propose DisasterAgent, an evidence-driven agent that uses a Perception-Augmentation-Generation workflow to generate verifiable disaster reports from bitemporal optical imagery. DisasterAgent first invokes a specialized vision expert toolkit in the perception phase to build a Spatiotemporal Perception Graph (STPG), serving as a structured memory to store and organize disaster-induced changes across space and time. Evidence-based Augmentation (EA) then extracts evidence from the STPG, attaching inline citations that form a closed evidence loop from each statement to the supporting visual evidence. Extensive experiments on the DisasterM3 and RSCC benchmarks demonstrate that DisasterAgent consistently outperforms general-domain VLMs, remote sensing-specialized models, and existing remote sensing agents. Notably, compared with the original model, it improves the average score for disaster report generation on DisasterM3 by 13.5% and ST5-SCS on RSCC by 15.34%, providing a more accurate and verifiable solution for disaster emergency response.</p>
     </div>
   </div>
 </div>
-
-
-
-<script>
-document.querySelectorAll('.publication-button[aria-controls]').forEach(function (button) {
-  button.addEventListener('click', function () {
-    var panel = document.getElementById(button.getAttribute('aria-controls'));
-    if (!panel) return;
-    var willOpen = panel.hidden;
-    panel.hidden = !willOpen;
-    button.setAttribute('aria-expanded', String(willOpen));
-  });
-});
-</script>
 
 
 ````
