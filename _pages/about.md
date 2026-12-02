@@ -52,8 +52,6 @@ redirect_from:
 # 📝 Publications 
 
 
-````
-````
 
 <div class="paper-box publication-card">
   <div class="paper-box-image">
@@ -79,9 +77,6 @@ redirect_from:
   </div>
 </div>
 
-
-````
-````
 
 <div class="paper-box publication-card">
   <div class="paper-box-image">
