@@ -1,16 +1,47 @@
-<div class="masthead">
+<header class="masthead" role="banner">
   <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        <button><div class="navicon"></div></button>
-        <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="{{ '/' | relative_url }}">Homepage</a></li>
-          {% for link in site.data.navigation.main %}
-            <li class="masthead__menu-item"><a href="{{ domain }}{{ link.url }}">{{ link.title }}</a></li>
-          {% endfor %}
-        </ul>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
+    <a class="site-brand" href="{{ '/' | relative_url }}" aria-label="Shuanghong Shen Homepage">
+      <span class="site-brand__name">Shuanghong Shen</span>
+    </a>
+
+    <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+      <ul class="site-nav__list" id="site-nav-list">
+        <li><a class="site-nav__link" href="#about-me">About</a></li>
+        {% for link in site.data.navigation.main %}
+          <li>
+            <a class="site-nav__link" href="{{ link.url | replace: '/#', '#' }}">
+              {% if link.title == "Selected Publications" %}Publications
+              {% elsif link.title == "Honors and Awards" %}Honors
+              {% elsif link.title == "Educations" %}Education
+              {% else %}{{ link.title }}{% endif %}
+            </a>
+          </li>
+        {% endfor %}
+        <li class="site-nav__news-item"><a class="site-nav__link" href="#news">News</a></li>
+      </ul>
+    </nav>
+
+    <div class="masthead__actions">
+      <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Toggle color theme" title="Switch light / dark reading mode">
+        <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2"></path><path d="M12 20v2"></path>
+          <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+          <path d="M2 12h2"></path><path d="M20 12h2"></path>
+          <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+        </svg>
+        <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="site-nav-list">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
     </div>
   </div>
-</div>
+</header>

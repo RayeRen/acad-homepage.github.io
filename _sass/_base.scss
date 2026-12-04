@@ -315,10 +315,12 @@ nav {
 }
 
 /*
-   Global animation transition
+   Focused interactive transitions (avoid global `transition: all` on every node)
    ========================================================================== */
 
-b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a, tr, td, form button, input[type="submit"], .btn, .highlight, .archive__item-teaser {
-  -webkit-transition: $global-transition;
-  transition: $global-transition;
+a,
+button,
+input[type="submit"],
+.btn {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }

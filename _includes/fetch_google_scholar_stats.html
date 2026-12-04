@@ -1,19 +1,35 @@
 <script>
-    $(document).ready(function () {
-        {% if site.google_scholar_stats_use_cdn %}
-        var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@'
-        {% else %}
-        var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/'
-        {% endif %}
-        $.getJSON(gsDataBaseUrl + "google-scholar-stats/gs_data.json", function (data) {
-            var totalCitation = data['citedby']
-            document.getElementById('total_cit').innerHTML = totalCitation;
-            var citationEles = document.getElementsByClassName('show_paper_citations')
-            Array.prototype.forEach.call(citationEles, element => {
-                var paperId = element.getAttribute('data')
-                var numCitations = data['publications'][paperId]['num_citations']
-                element.innerHTML = '| Citations: ' + numCitations;
-            });
-        });
-    })
+  document.addEventListener('DOMContentLoaded', function () {
+    {% if site.google_scholar_stats_use_cdn %}
+    var gsDataBaseUrl = 'https://cdn.jsdelivr.net/gh/{{ site.repository }}@';
+    {% else %}
+    var gsDataBaseUrl = 'https://raw.githubusercontent.com/{{ site.repository }}/';
+    {% endif %}
+    var totalEl = document.getElementById('total_cit');
+    var citationEles = document.getElementsByClassName('show_paper_citations');
+    if (!totalEl && citationEles.length === 0) {
+      return;
+    }
+    fetch(gsDataBaseUrl + 'google-scholar-stats/gs_data.json')
+      .then(function (resp) { return resp.ok ? resp.json() : null; })
+      .then(function (data) {
+        if (!data) return;
+        if (totalEl && typeof data.citedby !== 'undefined') {
+          totalEl.textContent = String(data.citedby);
+          var badge = document.getElementById('scholar-citation-badge');
+          if (badge) badge.hidden = false;
+        }
+        if (data.publications && citationEles.length > 0) {
+          Array.prototype.forEach.call(citationEles, function (element) {
+            var paperId = element.getAttribute('data');
+            if (paperId && data.publications[paperId] && typeof data.publications[paperId].num_citations !== 'undefined') {
+              element.textContent = 'Citations: ' + data.publications[paperId].num_citations;
+            }
+          });
+        }
+      })
+      .catch(function () {
+        // Silently ignore network errors for optional citation stats
+      });
+  });
 </script>
