@@ -4,71 +4,65 @@
   {% assign author = site.author %}
 {% endif %}
 
-<div itemscope itemtype="http://schema.org/Person" class="editorial-hero" id="about-me">
-  <div class="editorial-hero__text">
-    <p class="editorial-hero__kicker">
-      <span class="kicker-rule" aria-hidden="true"></span>
-      <span>{{ author.bio | default: "Associate Researcher" }}</span>
-      {% if author.location %}
-        <span class="kicker-sep" aria-hidden="true">/</span>
-        <span>{{ author.location }}</span>
-      {% endif %}
-    </p>
-
-    <h1 class="editorial-hero__name" itemprop="name">
-      <span class="editorial-hero__name-en">Shuanghong Shen</span>
-      <span class="editorial-hero__name-zh" lang="zh-CN">沈双宏</span>
-    </h1>
-
-    {% if site.description %}
-      <p class="editorial-hero__affiliation" itemprop="affiliation">{{ site.description }}</p>
-    {% endif %}
-
-    <div class="editorial-hero__bio">
-      <p>
-        I am an Associate Researcher (Postdoctoral Fellow) at
-        <a href="https://iai.ustc.edu.cn/iai/index.html" target="_blank" rel="noopener noreferrer">the Institute of Artificial Intelligence, Hefei Comprehensive National Science Center</a>,
-        working with Prof. <a href="http://staff.ustc.edu.cn/~qiliuql/" target="_blank" rel="noopener noreferrer">Qi Liu</a>
-        and Prof. <a href="http://staff.ustc.edu.cn/~xunchen/" target="_blank" rel="noopener noreferrer">Xun Chen</a>.
-      </p>
-      <p>
-        I earned my Ph.D. in Data Science from the <strong>University of Science and Technology of China (USTC)</strong> in July 2024 under the supervision of Prof. <a href="http://staff.ustc.edu.cn/~cheneh/" target="_blank" rel="noopener noreferrer">Enhong Chen</a>, following a B.Eng. in Measurement and Control Technology and Instrumentation from <strong>Wuhan University</strong> in July 2018.
-      </p>
+<div itemscope itemtype="http://schema.org/Person" class="academic-hero" id="about-me">
+  <div class="academic-hero__header">
+    <div class="academic-hero__photo">
+      <img src="{{ author.avatar | relative_url }}" alt="{{ author.name }}" itemprop="image" width="128" height="128" fetchpriority="high">
     </div>
 
-    <div class="editorial-hero__links" aria-label="Academic profiles and contact">
-      {% if author.googlescholar %}
-        <a class="hero-link hero-link--emphasis" href="{{ author.googlescholar }}" target="_blank" rel="noopener noreferrer">
-          <span>Google Scholar</span>
-          <span class="hero-link__stat" id="scholar-citation-badge" hidden>(<span id="total_cit"></span>)</span>
-          <span class="hero-link__arrow" aria-hidden="true">&nearr;</span>
-        </a>
-      {% endif %}
-      {% if author.github %}
-        <a class="hero-link" href="{{ author.github }}" target="_blank" rel="noopener noreferrer">
-          <span>GitHub</span><span class="hero-link__arrow" aria-hidden="true">&nearr;</span>
-        </a>
-      {% endif %}
-      {% if author.orcid %}
-        <a class="hero-link" href="{{ author.orcid }}" target="_blank" rel="noopener noreferrer">
-          <span>ORCID</span><span class="hero-link__arrow" aria-hidden="true">&nearr;</span>
-        </a>
-      {% endif %}
-      {% if author.email %}
-        <a class="hero-link" href="mailto:{{ author.email }}" itemprop="email">
-          <span>{{ author.email }}</span>
-        </a>
-      {% endif %}
-      {% if author.phone %}
-        <span class="hero-meta-plain">{{ author.phone }}</span>
-      {% endif %}
+    <div class="academic-hero__identity">
+      <h1 class="academic-hero__name" itemprop="name">
+        <span>Shuanghong Shen</span>
+        <span class="academic-hero__name-zh" lang="zh-CN">沈双宏</span>
+      </h1>
+
+      <p class="academic-hero__role" itemprop="jobTitle">
+        Associate Researcher (Postdoctoral Fellow)<br>
+        <span itemprop="affiliation">{{ site.description }}</span>
+      </p>
+
+      <div class="academic-hero__links" aria-label="Academic links and contact">
+        {% if author.email %}
+          <a href="mailto:{{ author.email }}" itemprop="email">
+            <i class="fas fa-envelope" aria-hidden="true"></i> {{ author.email }}
+          </a>
+        {% endif %}
+        {% if author.googlescholar %}
+          <a href="{{ author.googlescholar }}" target="_blank" rel="noopener noreferrer">
+            <i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar
+          </a>
+        {% endif %}
+        {% if author.github %}
+          <a href="{{ author.github }}" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-github" aria-hidden="true"></i> GitHub
+          </a>
+        {% endif %}
+        {% if author.orcid %}
+          <a href="{{ author.orcid }}" target="_blank" rel="noopener noreferrer">
+            <i class="ai ai-orcid" aria-hidden="true"></i> ORCID
+          </a>
+        {% endif %}
+        {% if author.location or author.phone %}
+          <span class="academic-hero__meta">
+            <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+            {{ author.location }}{% if author.phone %} &middot; {{ author.phone }}{% endif %}
+          </span>
+        {% endif %}
+      </div>
     </div>
   </div>
 
-  <figure class="editorial-hero__portrait">
-    <div class="portrait-frame">
-      <img src="{{ author.avatar | relative_url }}" alt="{{ author.name }}" itemprop="image" width="248" height="288" fetchpriority="high">
-    </div>
-    <figcaption class="portrait-caption">Ph.D., USTC &middot; Data Mining &amp; AI4Ed</figcaption>
-  </figure>
+  <div class="academic-hero__bio">
+    <p>
+      I am an Associate Researcher (Postdoctoral Fellow) at
+      <a href="https://iai.ustc.edu.cn/iai/index.html" target="_blank" rel="noopener noreferrer">the Institute of Artificial Intelligence, Hefei Comprehensive National Science Center</a>,
+      working with Prof. <a href="http://staff.ustc.edu.cn/~qiliuql/" target="_blank" rel="noopener noreferrer">Qi Liu</a>
+      and Prof. <a href="http://staff.ustc.edu.cn/~xunchen/" target="_blank" rel="noopener noreferrer">Xun Chen</a>.
+      I earned my Ph.D. in Data Science from the <strong>University of Science and Technology of China (USTC)</strong> in July 2024 under the supervision of Prof. <a href="http://staff.ustc.edu.cn/~cheneh/" target="_blank" rel="noopener noreferrer">Enhong Chen</a>, following a B.Eng. in Measurement and Control Technology and Instrumentation from <strong>Wuhan University</strong> in July 2018.
+    </p>
+    <p>
+      My research focuses on <strong>data mining</strong>, <strong>knowledge discovery</strong>, <strong>user modeling</strong>, and <strong>intelligent education</strong>.
+      I am always open to research discussions, academic exchanges, and potential collaborations&mdash;please feel free to <a href="mailto:{{ author.email }}">reach out via email</a> if our interests align.
+    </p>
+  </div>
 </div>

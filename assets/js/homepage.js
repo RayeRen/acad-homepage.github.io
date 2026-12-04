@@ -172,7 +172,7 @@
       });
 
       if (countEl) {
-        countEl.textContent = visible + (visible === 1 ? ' work' : ' works');
+        countEl.textContent = visible + (visible === 1 ? ' paper' : ' papers');
       }
       if (emptyEl) {
         emptyEl.hidden = visible > 0;
@@ -329,10 +329,32 @@
     onScroll();
   }
 
+  /* 7. Expand / Collapse Older News */
+  function initNewsToggle() {
+    var btn = document.getElementById('news-toggle-btn');
+    if (!btn) return;
+    var extras = Array.prototype.slice.call(document.querySelectorAll('.news-row--extra'));
+    if (!extras.length) {
+      btn.hidden = true;
+      return;
+    }
+
+    var total = document.querySelectorAll('#news-list .news-row').length;
+    btn.addEventListener('click', function () {
+      var expanded = btn.getAttribute('aria-expanded') === 'true';
+      extras.forEach(function (row) {
+        row.hidden = expanded;
+      });
+      btn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+      btn.textContent = expanded ? 'Show all news (' + total + ')' : 'Show recent news';
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initThemeToggle();
     initMobileNav();
     initScrollSpy();
+    initNewsToggle();
     initPublications();
     initLightbox();
     initBackToTop();
