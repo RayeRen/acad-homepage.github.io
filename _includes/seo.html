@@ -14,6 +14,10 @@
 {% if seo_description %}
   {% assign seo_description = seo_description | markdownify | strip_html | strip_newlines | escape_once %}
 {% endif %}
+{% if seo_description == "" or seo_description == nil %}
+  {% assign seo_description = "Shuanghong Shen — Associate Researcher at the Institute of Artificial Intelligence, Hefei Comprehensive National Science Center. Research in Data Mining, Knowledge Discovery, User Modeling, and Intelligent Education." %}
+{% endif %}
+<meta name="description" content="{{ seo_description }}">
 
 {% assign seo_author = page.author | default: page.author[0] | default: site.author[0] %}
 {% if seo_author %}
@@ -30,17 +34,19 @@
 {% endif %}
 
 <meta property="og:locale" content="en">
+<meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.title }}">
-<meta property="og:title" content="{{ site.title }}">
+<meta property="og:title" content="{{ site.title }} — Academic Homepage">
+{% if site.author.avatar %}
+  <meta property="og:image" content="{{ site.author.avatar | prepend: '/' | prepend: seo_url | replace: '//images', '/images' }}">
+{% endif %}
 
 {% if seo_url %}
   <link rel="canonical" href="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
   <meta property="og:url" content="{{ page.url | prepend: seo_url | replace: "/index.html", "/" }}">
 {% endif %}
 
-{% if page.excerpt %}
-  <meta property="og:description" content="{{ seo_description }}">
-{% endif %}
+<meta property="og:description" content="{{ seo_description }}">
 
 {% if site.twitter.username %}
   <meta name="twitter:site" content="@{{ site.twitter.username | replace: "@", "" }}">

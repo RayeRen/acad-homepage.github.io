@@ -10,24 +10,70 @@ layout: compress
   </head>
 
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
 
     {% include browser-upgrade.html %}
     {% include masthead.html %}
 
-    <div id="main" role="main">
-      {% include sidebar.html %}
-    
+    <main id="main" role="main">
       <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
         {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
+
         <div class="page__inner-wrap">
+          {% if page.author_profile or layout.author_profile %}
+            <section class="hero-profile" aria-label="Profile">
+              {% include author-profile.html %}
+            </section>
+          {% endif %}
           <section class="page__content" itemprop="text">
             {{ content }}
           </section>
         </div>
       </article>
-    </div>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__inner">
+        <p class="site-footer__copy">&copy; {{ site.time | date: "%Y" }} Shuanghong Shen &middot; Institute of Artificial Intelligence, Hefei Comprehensive National Science Center.</p>
+        <div class="site-footer__links">
+          {% if site.author.googlescholar %}<a href="{{ site.author.googlescholar }}" target="_blank" rel="noopener noreferrer">Google Scholar</a>{% endif %}
+          {% if site.author.github %}<a href="{{ site.author.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>{% endif %}
+          {% if site.author.orcid %}<a href="{{ site.author.orcid }}" target="_blank" rel="noopener noreferrer">ORCID</a>{% endif %}
+          <a href="#top" class="js-back-to-top">Back to top &uarr;</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Native dialog lightbox for full-resolution paper architecture diagrams -->
+    <dialog id="figure-lightbox" class="figure-lightbox" aria-labelledby="lightbox-title">
+      <div class="figure-lightbox__card">
+        <div class="figure-lightbox__header">
+          <div class="figure-lightbox__meta">
+            <h3 id="lightbox-title" class="figure-lightbox__title"></h3>
+            <p id="lightbox-venue" class="figure-lightbox__venue"></p>
+          </div>
+          <div class="figure-lightbox__controls">
+            <a id="lightbox-link" class="figure-lightbox__paper-btn" href="#" target="_blank" rel="noopener noreferrer" hidden>View Publication &nearr;</a>
+            <button type="button" class="figure-lightbox__close" id="lightbox-close" aria-label="Close diagram preview">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="figure-lightbox__body">
+          <img id="lightbox-img" src="" alt="Paper architecture diagram">
+        </div>
+      </div>
+    </dialog>
+
+    <button type="button" id="back-to-top" class="back-to-top" aria-label="Back to top" title="Back to top" hidden>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="m18 15-6-6-6 6"></path>
+      </svg>
+    </button>
 
     {% include scripts.html %}
-
   </body>
 </html>

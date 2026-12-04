@@ -13,7 +13,8 @@ body {
   padding-bottom: 0em;
   color: $text-color;
   font-family: $global-font-family;
-  line-height: 1.5;
+  line-height: 1.7;
+  background-color: #f5f7fa; 
 
   &.overflow--hidden {
     /* when primary navigation is visible, the content in the background won't scroll */
@@ -118,6 +119,7 @@ blockquote {
 /* links */
 
 a {
+  text-decoration: none;
   
   &:focus {
     @extend %tab-focus;
@@ -313,10 +315,12 @@ nav {
 }
 
 /*
-   Global animation transition
+   Focused interactive transitions (avoid global `transition: all` on every node)
    ========================================================================== */
 
-b, i, strong, em, blockquote, p, q, span, figure, img, h1, h2, header, input, a, tr, td, form button, input[type="submit"], .btn, .highlight, .archive__item-teaser {
-  -webkit-transition: $global-transition;
-  transition: $global-transition;
+a,
+button,
+input[type="submit"],
+.btn {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }

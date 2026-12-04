@@ -40,61 +40,83 @@
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
 
-.paper-box {
-    display: flex;
-    justify-content: left;
-    align-items: center;
-    flex-direction: row;
-    flex-wrap: wrap;
-    border-bottom: 1px #efefef solid;
-    padding: 2em 0 2em 0;
-    
+.featured-project-card {
+    background: linear-gradient(145deg, #ffffff, #f8faff);
+    border-left: 4px solid #1890ff;
+    padding: 25px;
+    margin: 35px 0;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
 
-    .paper-box-image{
-        justify-content: center;
-        display: flex;
-        width: 100%;
-        order: 2;
-        img {
-            max-width: 400px;
-            box-shadow: 3px 3px 6px #888;
-            object-fit: cover;
-        }
-    }
-    
-    .paper-box-text{
-        max-width: 100%;
-        order: 1;
-    }
-    
-    @include breakpoint($medium) {
-        .paper-box-image{
-            justify-content: left;
-            min-width: 200px;
-            max-width: 40%;
-            order: 1;
-        }
-        
-        .paper-box-text{
-            justify-content: left;
-            padding-left: 2em;
-            max-width: 60%;
-            order: 2;
-        }
-
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 30px rgba(24, 144, 255, 0.12);
     }
 
+    .featured-project-content {
+        h3 {
+            margin-top: 0;
+            color: #0050b3;
+            font-size: 1.4em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
 
-}
+        .project-desc {
+            margin-bottom: 20px;
+            line-height: 1.7;
+            font-size: 1em;
+            color: #333;
 
-$scroll_offset : 2em;
-h1:before, .anchor:before { 
-    content: ''; 
-    display: block; 
-    position: relative; 
-    width: 0; 
-    height: $scroll_offset; 
-    margin-top: -$scroll_offset;
+            .project-desc-zh {
+                font-size: 0.95em;
+                color: #555;
+                display: block;
+                margin-top: 8px;
+                border-top: 1px dashed rgba(0,0,0,0.1);
+                padding-top: 10px;
+            }
+        }
+
+        .project-links {
+            margin-bottom: 0;
+            list-style: none;
+            padding-left: 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+
+            li {
+                background: rgba(24, 144, 255, 0.05);
+                padding: 8px 15px;
+                border-radius: 6px;
+                font-size: 0.95em;
+
+                a {
+                    color: #1890ff;
+                    font-weight: bold;
+                    text-decoration: none;
+                    transition: color 0.2s ease;
+
+                    &:hover {
+                        color: #0050b3;
+                        text-decoration: underline;
+                    }
+                }
+
+                code {
+                    background-color: #fff;
+                    padding: 3px 8px;
+                    border-radius: 4px;
+                    border: 1px solid #d9d9d9;
+                    color: #cf1322;
+                    font-weight: bold;
+                }
+            }
+        }
+    }
 }
 
 .badge {
@@ -107,3 +129,5 @@ h1:before, .anchor:before {
     background-color: #00369f;
     font-size: .8em;
 }
+
+@import "editorial";
