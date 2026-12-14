@@ -43,12 +43,11 @@ redirect_from:
   <nav id="nav" aria-label="Main">
    <a href="#about" aria-current="location" data-zh="首页">Home</a>
    <a href="#join" data-zh="招生">Join Us</a>
-   <a href="#biography" data-zh="简介">Bio</a>
+   <a href="#biography" data-zh="简介">Biography</a>
    <a href="#news" data-zh="动态">News</a>
    <a href="#research" data-zh="研究">Research</a>
    <a href="#publications" data-zh="论文">Publications</a>
    <a href="#projects" data-zh="项目">Projects</a>
-   <a href="#honors" data-zh="荣誉">Honors</a>
   </nav>
   <div class="tools">
    <button id="language"><svg><use href="#globe"/></svg><span lang="zh-CN" data-zh="EN">中文</span></button>
@@ -62,10 +61,10 @@ redirect_from:
  <div class="wrap hero">
   <div class="heading">
    <h1>Wenrui Li <span lang="zh-CN">李文瑞</span></h1>
-   <p class="role" data-zh="启航副教授 · 博士生导师">Associate Professor</p>
+   <p class="role" data-zh="启航副教授<span class=&quot;separator&quot;> · </span><span class=&quot;supervision&quot;>博士生导师 · 硕士生导师</span>">Associate Professor</p>
    <p class="school" data-zh="哈尔滨工业大学计算学部">School of Computing, <a href="https://en.hit.edu.cn/">Harbin Institute of Technology</a></p>
   </div>
-  <img class="photo" src="wenrui.webp" alt="Wenrui Li speaking at Harbin Institute of Technology" width="940" height="985" fetchpriority="high">
+  <div class="portrait"><img class="photo" src="wenrui.webp" alt="Wenrui Li speaking at Harbin Institute of Technology" width="940" height="985" fetchpriority="high"></div>
   <div class="intro">
    <div class="contacts">
     <a href="mailto:liwr@hit.edu.cn" title="liwr@hit.edu.cn"><svg><use href="#email"/></svg><span data-zh="邮箱">Email</span></a>
@@ -75,52 +74,39 @@ redirect_from:
    </div>
    <section id="join" aria-labelledby="join-title">
     <h2 id="join-title" data-zh="加入课题组">Join My Group</h2>
-    <p class="invite" data-zh="招收博士、硕士研究生，欢迎本科生来课题组开展科研实习。">I am actively recruiting <strong>Ph.D. and Master's students</strong>, and welcome <strong>undergraduate research interns</strong>.</p>
-    <p class="topics" data-zh="具身基座模型　·　底层视觉与多媒体　·　世界模型">Embodied Foundation Models &nbsp;·&nbsp; Low-Level Vision / Multimedia &nbsp;·&nbsp; World Models</p>
-    <div class="join-links">
-     <a class="primary" href="https://v.wjx.cn/vm/QxVPs5e.aspx" data-zh="填写招生问卷">Student questionnaire</a>
-     <a href="mailto:liwr618@163.com"><svg><use href="#email"/></svg>liwr618@163.com</a>
-     <button class="toggle" id="guidance" aria-controls="policies" aria-expanded="false"><span data-zh="培养与支持">Student support</span><svg><use href="#chev"/></svg></button>
+    <p class="invite"><strong data-zh="招收有自驱力的博士、硕士研究生，<span class=&quot;interns&quot;>欢迎本科生来组实习！</span>">I’m recruiting self-motivated Ph.D. and master’s students. Undergraduate research interns are also welcome.</strong></p>
+    <ul class="topics">
+     <li data-zh="具身基座模型">Embodied Foundation Models</li>
+     <li data-zh="底层视觉与多媒体">Low-Level Vision &amp; Multimedia</li>
+     <li data-zh="世界模型">World Models</li>
+    </ul>
+    <div class="support en" lang="en">
+     <p><b>Ph.D.</b> I fully support research internships and joint training abroad, including CSC-funded programs.</p>
+     <p><b>Master’s</b> I prioritize applicants who plan to pursue a Ph.D. I support research internships and CSC applications for students making steady progress.</p>
     </div>
+    <div class="support zh" lang="zh-CN">
+     <p><b>博士生</b>全力支持科研实习或通过 CSC 等项目出国联合培养。</p>
+     <p><b>硕士生</b>优先考虑有读博意愿的同学，在持续取得科研成果的前提下，支持科研实习和 CSC 项目申请。</p>
+    </div>
+    <p class="apply-by-mail"><svg aria-hidden="true"><use href="#email"/></svg><span data-zh="简历请发送至">Send your CV to</span> <a href="mailto:liwr618@163.com">liwr618@163.com</a></p>
    </section>
   </div>
  </div>
 </section>
 <div class="wrap">
-<div id="policies" hidden>
- <div class="en">
- <p><strong>Master's students</strong>: Priority will be given to those aspiring to pursue a Ph.D. Research internships and CSC opportunities are supported, provided that consistent research progress and output are maintained.</p>
- <p><strong>Ph.D. students</strong>: Full support will be provided for research internships and international joint Ph.D. training through CSC or other programs.</p>
- <p>Self-motivated students are welcome to join my research group. Please feel free to contact me. (<a href="mailto:liwr618@163.com">liwr618@163.com</a>)</p>
- </div>
- <div class="zh" lang="zh-CN">
- <p><strong>硕士研究生</strong>　优先考虑有读博意愿的同学。在保持持续科研进展与产出的前提下，支持科研实习和 CSC 项目申请。</p>
- <p><strong>博士研究生</strong>　全力支持科研实习或通过 CSC 等项目出国联合培养。</p>
- <p>欢迎有自主学习和研究热情的同学加入课题组。请将简历发送至 <a href="mailto:liwr618@163.com">liwr618@163.com</a>。</p>
- </div>
-</div>
 <section id="biography" class="block">
  <div class="section-head"><h2 data-zh="个人简介">Biography</h2></div>
  <div class="bio-text en" lang="en">
- <p>Wenrui Li is currently an <strong>Associate Professor</strong> at the School of Computing, Harbin Institute of Technology (HIT). He received the Ph.D. degree in Computer Science and Technology from HIT in Dec. 2025 under the supervision of <a href="http://homepage.hit.edu.cn/xiaopengfan">Prof. Xiaopeng Fan</a>, and the B.S. degree in Digital Signal Processing from the University of Electronic Science and Technology of China (UESTC) in 2021.</p>
- <p>Wenrui Li is also a postdoctoral researcher at the School of Astronautics, Harbin Institute of Technology (HIT), working with Prof. <a href="https://homepage.hit.edu.cn/wuligang">Ligang Wu</a>. He was a visiting student at Peng Cheng Laboratory (2022–2023) and the Peking University Shenzhen Graduate School (2023–2024), supervised by <a href="https://www.pkuml.org/staff/yhtian-cn.html">Prof. Yonghong Tian</a>. His research interests include <strong>multimodal joint learning and retrieval, embodied intelligence, semantic communications and joint source-channel coding, spiking neural networks, and AI for Science (AI4S)</strong>.</p>
- <p>He has published <strong>over 55 papers</strong> in international academic journals and conferences, including <strong>more than 20 high-quality first-author papers</strong>, 16 of which have been published in IEEE Transactions journals (including TPAMI and TIP) or CCF-A conferences. He has also published <strong>more than 10 papers as a corresponding author</strong>.</p>
- <p>He serves as the <strong>principal investigator</strong> of several research projects, including the Young Scientists Fund (Category C) of the National Natural Science Foundation of China (NSFC), the NSFC Basic Research Program for Young Students (Doctoral Students), the National Postdoctoral Researcher Support Program (Category B), the General Program of the China Postdoctoral Science Foundation, the Heilongjiang Provincial Postdoctoral General Program, and the HIT Idea Fund. He has also been selected as a project leader for HIT's Entrepreneurship-Driven Innovative Talent Development Program.</p>
- <p>He serves as a Forum Chair of ChinaMM 2026, a Session Chair of AAAI 2026, and a reviewer for numerous top-tier international journals and conferences. He is an Editorial Board Member of the international journal Embodied Intelligence. He also serves as a faculty class advisor for the 2026 cohort of the School of Future Technology at HIT.</p>
- <p>He has received <strong>more than 30 university-level or higher honors and awards</strong>, including the National Grand Prize at the 10th National Youth Artificial Intelligence Innovation and Entrepreneurship Conference, the HIT Outstanding Doctoral Dissertation Award, the HIT Top Ten Outstanding Talents Award, the Baosteel Outstanding Student Scholarship, and the National Scholarship for Graduate Students (twice).</p>
+  <p>Wenrui Li, Ph.D., is from Chengdu, Sichuan, China. He is a <strong>Qihang Associate Professor at the School of Computing, Harbin Institute of Technology (HIT)</strong>, where he supervises doctoral and master’s students. He received his Ph.D. in Computer Science and Technology from HIT in December 2025 under the supervision of <a href="https://homepage.hit.edu.cn/xiaopengfan">Prof. Xiaopeng Fan</a> and his B.S. in Digital Signal Processing from the University of Electronic Science and Technology of China in 2021. He was a visiting student at Peng Cheng Laboratory (2022–2023) and Peking University Shenzhen Graduate School (2023–2024), working with <a href="https://www.pkuml.org/staff/yhtian-cn.html">Prof. Yonghong Tian</a>. His research interests include multimodal joint learning and retrieval, embodied intelligence, semantic communications and joint source–channel coding, spiking neural networks, and AI for Science. <strong>He has published over 60 journal and conference papers, including more than 20 as first author and more than 10 as corresponding author. Sixteen of his first-author papers appeared in IEEE Transactions journals, including TPAMI and TIP, or at CCF-A conferences. He received a Best Paper Award at an ACM MM Asia 2025 workshop and placed first in VQualA 2026</strong> (Human- and Machine-Aligned Visual Quality Assessment Challenge).</p>
+  <p>As principal investigator, he has received support from the NSFC Young Scientists Fund (Category C), the NSFC Basic Research Program for Young Students (Doctoral Students), the National Postdoctoral Researcher Support Program (Category B), the General Program of the China Postdoctoral Science Foundation, the Heilongjiang Provincial Postdoctoral General Program, and the HIT Idea Fund. HIT also selected him as a project leader for its Entrepreneurship-Driven Innovative Talent Development Program. He served as a forum chair at ChinaMM 2026 and a session chair at AAAI 2026, and reviews for leading conferences and journals. <strong>He serves on the editorial board of <em>Embodied Intelligence</em>.</strong> He is a class advisor for the 2026 cohort at HIT’s School of Future Technology. He has received more than 30 honors at the university level or above, including the National Grand Prize at the 10th National Youth AI Innovation and Entrepreneurship Conference, the HIT Outstanding Doctoral Dissertation Award, the HIT Top Ten Outstanding Talents Award, the Baosteel Outstanding Student Scholarship, and two National Scholarships for Graduate Students.</p>
  </div>
  <div class="bio-text zh" lang="zh-CN">
- <p>李文瑞，现任<strong>哈尔滨工业大学计算学部副教授</strong>。2025 年 12 月在哈尔滨工业大学获得计算机科学与技术博士学位，师从<a href="https://homepage.hit.edu.cn/xiaopengfan">范晓鹏教授</a>，2021 年在电子科技大学获得数字信号处理学士学位。</p>
- <p>同时在哈尔滨工业大学航天学院从事博士后研究，合作导师为<a href="https://homepage.hit.edu.cn/wuligang">吴立刚教授</a>。2022–2023 年在鹏城实验室访问学习，2023–2024 年在北京大学深圳研究生院访学，合作导师为<a href="https://www.pkuml.org/staff/yhtian-cn.html">田永鸿教授</a>。研究兴趣包括<strong>多模态联合学习与检索、具身智能、语义通信与联合源信道编码、脉冲神经网络、AI for Science（AI4S）</strong>等。</p>
- <p>累计在国际学术期刊及会议发表论文 <strong>55 余篇</strong>，以第一作者发表高水平论文 <strong>20 余篇</strong>，其中包括 TPAMI、TIP 在内的 IEEE Transactions 系列期刊或 CCF-A 类会议论文 16 篇，以通信作者发表论文 10 余篇。</p>
- <p>主持国家自然科学基金青年科学基金项目（C 类）、国家自然科学基金青年学生基础研究项目（博士研究生）、国家资助博士后研究人员计划（B 档）、中国博士后科学基金面上项目、黑龙江省博士后面上项目及哈尔滨工业大学点子基金等。入选哈尔滨工业大学创业驱动的创新人才托举工程，担任项目负责人。</p>
- <p>担任 ChinaMM 2026 分论坛主席、AAAI 2026 分会主席及多个国际顶级期刊与会议审稿人，任国际期刊 <em>Embodied Intelligence</em> 编委、哈尔滨工业大学未来技术学院 2026 级班主任。</p>
- <p>获校级及以上荣誉奖励 30 余项，包括第十届全国青年人工智能创新创业大会全国特等奖、哈尔滨工业大学优秀博士学位论文、哈尔滨工业大学十佳英才、宝钢优秀学生奖、研究生国家奖学金（两次）等。</p>
+  <p>李文瑞，博士，四川成都人，<strong>哈尔滨工业大学计算学部启航副教授</strong>，博士生导师，硕士生导师。他于2025年12月在哈尔滨工业大学获得计算机科学与技术博士学位，师从<a href="https://homepage.hit.edu.cn/xiaopengfan">范晓鹏教授</a>；于2021年在电子科技大学获得数字信号处理学士学位。2022–2023年，他在鹏城实验室开展访问学习；2023–2024年在北京大学深圳研究生院访学，合作导师是<a href="https://www.pkuml.org/staff/yhtian-cn.html">田永鸿教授</a>。他的研究兴趣包括多模态联合学习与检索、具身智能、语义通信与联合源信道编码、脉冲神经网络以及AI for Science等方向。<strong>累计发表国际学术期刊及会议论文60余篇，以第一作者发表高水平论文20余篇（含TPAMI、TIP在内的IEEE Trans或CCF-A会议论文16篇），以通信作者发表论文10余篇。获得ACM MM Asia Workshop 2025 Best Paper，获VQualA 2026冠军</strong>（Human- and Machine-Aligned Visual Quality Assessment Challenge）<strong>（排名第一）。</strong>主持国家自然科学基金青年项目（C类）、国家自然科学基金青年学生基础研究项目（博士研究生）、中国博管会博士后国资B档、中国博管会博士后面上项目、黑龙江省博士后面上项目与哈尔滨工业大学点子基金项目，作为负责人入选哈工大“创业驱动的创新人才托举工程”培育计划。担任ChinaMM-26分论坛主席、AAAI-26 Session Chair与多个顶会顶刊的审稿人。<strong>担任Embodied Intelligence国际期刊编委。</strong>担任2026年未来技术学院班主任。获第十届全国青年人工智能创新创业大会全国特等奖，哈工大优秀博士学位论文，哈工大十佳英才、宝钢优秀学生奖学金、研究生国家奖学金2次等校级以上荣誉奖励30余项。</p>
  </div>
  <div class="bio-contact"><a href="mailto:liwr@hit.edu.cn">liwr@hit.edu.cn</a><a href="mailto:liwr618@163.com">liwr618@163.com</a><span>WeChat · hitlwr</span></div>
 </section>
 <section id="news" class="block">
- <div class="section-head"><h2 data-zh="最新动态">News</h2>
+ <div class="section-head"><h2><span data-zh="最新动态">Latest News</span><span class="salute" aria-hidden="true"></span></h2>
  <button class="toggle" aria-expanded="false" aria-controls="news-list" id="news-button"><span>All news</span><svg><use href="#chev"/></svg></button></div>
  <ul id="news-list" class="timeline"></ul>
 </section>
@@ -145,12 +131,7 @@ redirect_from:
 <section id="projects" class="block">
  <div class="section-head"><h2 data-zh="主持项目">Research Projects</h2>
  <button class="toggle" aria-expanded="false" id="project-button" aria-controls="project-list"><span>All projects</span><svg><use href="#chev"/></svg></button></div>
- <ul class="lines" id="project-list"></ul>
-</section>
-<section id="honors" class="block">
- <div class="section-head"><h2 data-zh="荣誉与奖励">Honors &amp; Awards</h2>
- <button class="toggle" aria-expanded="false" id="honor-button" aria-controls="honor-list"><span>All honors</span><svg><use href="#chev"/></svg></button></div>
- <ul class="lines" id="honor-list"></ul>
+ <ul class="projects" id="project-list"></ul>
 </section>
 </div>
 </main>

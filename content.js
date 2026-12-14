@@ -52,27 +52,12 @@ const updates = [
 
 // These are short descriptions of the projects, not the full grant titles.
 const projects = [
-["2027–2029","Open-world 3D understanding through multimodal fusion and reasoning","面向开放世界三维理解的多模态层次融合与泛化推理","NSFC Young Scientists Fund, Category C","国家自然科学基金青年科学基金项目（C 类）"],
-["2027–2028","Autonomous sensing and adaptive adjustment of large space antennas in orbit","大型空间天线在轨高精度自主感知与自适应调整研究","China Space Foundation","中国航天基金会高校航天前沿领域人才创新计划"],
-["2027–2028","4D scene generation and human–machine collaboration in extreme lunar environments","极端月面环境下的四维场景表征、生成与人机群智协同","National Postdoctoral Researcher Support Program, Category B","国家资助博士后研究人员计划（B 档）"],
+["2027–2029","Open-world 3D understanding through multimodal fusion and reasoning","面向开放世界三维理解的多模态层次融合与泛化推理","NSFC Young Scientists Fund, Category C","国家自然科学基金青年科学基金项目（C 类）","city"],
+["2027–2028","Autonomous sensing and adaptive adjustment of large space antennas in orbit","大型空间天线在轨高精度自主感知与自适应调整研究","China Space Foundation","中国航天基金会高校航天前沿领域人才创新计划","orbit"],
+["2027–2028","4D scene generation and human–machine collaboration in extreme lunar environments","极端月面环境下的四维场景表征、生成与人机群智协同","National Postdoctoral Researcher Support Program, Category B","国家资助博士后研究人员计划（B 档）","moon"],
 ["2027–2028","Multimodal fusion and generalization in 3D machine vision","三维机器视觉多模态融合与泛化理解","China Postdoctoral Science Foundation, General Program","中国博士后科学基金面上项目"],
 ["2027–2028","Large-scale dynamic lunar scene modeling and human–machine collaboration","面向月面的大规模动态场景建模与人机群智协同","Heilongjiang Provincial Postdoctoral General Program","黑龙江省博士后面上项目"],
 ["2025–2027","Alignment, fusion and interactive perception of 2D images and 3D graphics","二维图像与三维图形对齐、融合及感知协同交互","NSFC Basic Research Program for Young Students (Doctoral Students)","国家自然科学基金青年学生基础研究项目（博士研究生）"],
 ["2025","Lingjing Construction, a digital twin project for 3D content creation","灵境构筑，数字孪生三维虚拟内容产业化项目","HIT Suzhou Research Institute, entrepreneurship program awarded in 2025","哈尔滨工业大学苏州研究院创业驱动的创新人才托举工程，2025 年获批"],
 ["2024–2025","Trustworthy multimodal alignment, fusion and transmission","可信多模态对齐、融合与传输","HIT Idea Fund","哈尔滨工业大学点子基金"]
-];
-const honors = [
-["2026","Best Paper, ACM Multimedia Asia Workshop","ACM MM Asia Workshop 最佳论文奖"],
-["2026","First place, IEEE SPS Challenge Program","IEEE SPS Challenge Program 挑战赛冠军"],
-["2025","Outstanding Doctoral Dissertation, Harbin Institute of Technology","哈尔滨工业大学优秀博士学位论文"],
-["2025","Top Ten Outstanding Graduate Talents, Harbin Institute of Technology","哈尔滨工业大学十佳英才"],
-["2025","National Grand Prize, 10th National Youth AI Innovation and Entrepreneurship Competition","第十届全国青年人工智能创新创业大会全国特等奖"],
-["2023, 2025","National Scholarship for Doctoral Students","博士研究生国家奖学金"],
-["","Baosteel Outstanding Student Scholarship","宝钢优秀学生奖"],
-["2024","BYD Scholarship, ranked first among 69 candidates","比亚迪奖学金（1/69）"],
-["","Outstanding Party Member, School of Computing, HIT","哈尔滨工业大学计算学部优秀共产党员"],
-["","Outstanding Student, School of Computing, HIT","哈尔滨工业大学计算学部优秀学生"],
-["2021","Outstanding Graduate, University of Electronic Science and Technology of China","电子科技大学优秀毕业生"],
-["2021","Meritorious Winner, Mathematical Contest in Modeling","美国大学生数学建模竞赛一等奖"],
-["2018–2021","Outstanding Student Scholarship, University of Electronic Science and Technology of China","电子科技大学优秀学生奖学金"]
 ];

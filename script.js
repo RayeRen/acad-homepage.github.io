@@ -10,28 +10,94 @@ const setOpen = (button,value) => button.setAttribute('aria-expanded',String(val
 const headers = Array.from(document.querySelectorAll('[data-zh]'));
 headers.forEach(e => e.dataset.en = e.innerHTML);
 
+// A burst consists of radial strokes and sparks. It plays once on arrival.
+function firework(color,accent){
+ const rays=Array.from({length:12},(_,i)=>{
+  const long=i%2===0;
+  return '<g transform="rotate('+i*30+' 16 16)" stroke="'+(long?color:accent)+'">'+
+   '<path d="M16 11V'+(long?4:7)+'" stroke-width="2.3"/>'+
+   (long?'':'<circle cx="16" cy="3.2" r=".75"/>')+'</g>';
+ }).join('');
+ return '<svg viewBox="0 0 32 32" aria-hidden="true" class="burst">'+rays+
+  '<path fill="'+accent+'" stroke="none" d="m16 12 1.2 2.8L20 16l-2.8 1.2L16 20l-1.2-2.8L12 16l2.8-1.2z"/></svg>';
+}
+const bursts=[firework('#df594e','#ed9a21'),firework('#3973bc','#e89324'),firework('#9660be','#ec7366')];
+const newsLimit=10;
+document.querySelector('.salute').innerHTML=bursts[0]+bursts[1]+bursts[2];
+const newsObserver=new IntersectionObserver(([entry],observer)=>{
+ if(entry.isIntersecting){
+  entry.target.classList.add('celebrate');
+  observer.disconnect();
+ }
+},{rootMargin:'0px 0px -80px 0px'});
+newsObserver.observe($('news'));
 function showNews(){
- const button = $('news-button'), all = expanded(button);
+ const button=$('news-button'), all=expanded(button);
+ button.hidden=updates.length<=newsLimit;
  slot(button,all?tr('Show less','收起'):tr('All news','全部动态'));
- $('news-list').innerHTML = updates.slice(0,all ? updates.length : 4).map(([date,en,cn,url])=>{
-  const [y,m] = date.split('-');
-  const time = zh ? y+'.'+m : 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[Number(m)-1]+' '+y;
-  const body = esc(tr(en,cn)).replace(/\*([^*]+)\*/g,'<strong>$1</strong>');
-  return '<li><time datetime="'+date+'">'+time+'</time><div>'+(url?'<a href="'+esc(url)+'">'+body+'</a>':body)+'</div></li>';
+ $('news-list').innerHTML=updates.slice(0,all?updates.length:newsLimit).map(([date,en,cn,url],i)=>{
+  const [y,m]=date.split('-');
+  const time=zh?y+'.'+m:'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')[Number(m)-1]+' '+y;
+  const body=esc(tr(en,cn)).replace(/\*([^*]+)\*/g,'<strong>$1</strong>');
+  return '<li><time datetime="'+date+'">'+time+'</time><span class="spark" aria-hidden="true" style="--order:'+Math.min(i,9)+'">'+bursts[i%3]+'</span><div>'+(url?'<a href="'+esc(url)+'">'+body+'</a>':body)+'</div></li>';
  }).join('');
 }
-
-function showRows(id,items,n,label) {
- const button=$(id+'-button'), all=expanded(button);
- slot(button,all?tr('Show less','收起'):label);
- $(id+'-list').innerHTML=items.slice(0,all?items.length:n).map(([year,en,cn,funder,funderCN])=>{
-  const name=esc(tr(en,cn));
-  const text=funder ? '<strong>'+name+'</strong><small>'+esc(tr(funder,funderCN))+tr(' · Principal investigator',' · 主持')+'</small>':name;
-  return '<li><time>'+esc(year)+'</time><div>'+text+'</div></li>';
+function showProjects(){
+ const button=$('project-button'),all=expanded(button);
+ slot(button,all?tr('Show less','收起'):tr('All projects','全部项目'));
+ $('project-list').innerHTML=projects.slice(0,all?projects.length:3).map(([time,en,cn,funder,funderCN,scene],i)=>{
+  const cover=i<3?'<div aria-hidden="true" class="project-art">'+projectArt(scene)+'</div>':'';
+  return '<li class="'+(i<3?'illustrated':'secondary')+'">'+cover+'<span class="duration">'+esc(time)+tr(' · PI',' · 主持')+'</span><div><h3>'+esc(tr(en,cn))+'</h3><p>'+esc(tr(funder,funderCN))+'</p></div></li>';
  }).join('');
 }
-const showProjects=()=>showRows('project',projects,3,tr('All projects','全部项目'));
-const showHonors=()=>showRows('honor',honors,5,tr('All honors','全部荣誉'));
+// Small vector illustrations for the three featured research projects.
+function projectArt(key){
+ const theme={city:['#145591','#6daee0'],orbit:['#0a5470','#42acae'],moon:['#273e77','#8884ca']};
+ const [dark,light]=theme[key]||theme.city;
+ const id='sky-'+key;
+ let elements='';
+ const star=(x,y,r,alpha)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="#fff" opacity="'+alpha+'"/>';
+ for(let i=0;i<54;i++) elements+=star((i*131.4)%362,(i*77.67)%121,i%5===0?1.3:.68,(i%6+2)/9);
+ if(key==='moon'){
+  elements+='<circle cx="270" cy="33" r="19" fill="#e9efff"/><circle cx="277" cy="27" r="17.6" fill="#818acc"/>'+
+  '<path d="M0 56L35 72 79 43 105 60 122 49 174 77 216 56 257 75 300 63 341 38 360 47V122H0Z" fill="#aab5e4"/>'+
+  '<path d="M0 56L35 72 79 43 57 74 91 63 122 49 104 69 158 84 225 78 300 63 341 38 326 66 360 47V124H0Z" fill="#6e79b3"/>'+
+  '<path d="M0 92 Q90 68 188 87T360 70V122H0Z" fill="#c7d2f5"/>'+
+  '<path d="M0 95Q62 84 112 102T260 101L360 87V122H0Z" fill="#9baadb"/>'+
+  '<path d="M0 104Q80 103 122 111T261 104L360 100V122H0Z" fill="#57699f"/>'+
+  '<g stroke="#374c7e" stroke-width="1.5" stroke-dasharray="5 4" fill="none"><path d="M53 121Q83 97 153 91M77 121Q102 99 168 93"/></g>'+
+  '<g transform="translate(133 30)" stroke="#243968" stroke-width="2.2" stroke-linejoin="round">'+
+  '<path d="M19 51L10 64M50 51L62 64M36 54V65" stroke-width="4"/>'+
+  '<path d="M6 39L63 39 57 54H15Z" fill="#f0f5ff"/><path d="M50 39V9H60M48 22L35 38M17 38V24" fill="none"/>'+
+  '<rect x="43" y="5" width="20" height="9" rx="2" fill="#f3f5ff"/><circle cx="58" cy="9.5" r="1.7"/>'+
+  '<path d="M7 21Q16 38 27 14Z" fill="#fff"/><path d="M16 18L14 12" />'+
+  [10,36,62].map(x=>'<circle cx="'+x+'" cy="64" r="7.5" fill="#26375d"/><circle cx="'+x+'" cy="64" r="3.6" fill="#bccff2"/>').join('')+'</g>';
+ }else if(key==='orbit'){
+  elements+='<circle cx="259" cy="477" r="405" fill="#5fb8c7" stroke="#affbfc" stroke-width="3"/>'+
+  '<circle cx="259" cy="481" r="405" fill="#206482"/>'+
+  '<path d="M110 112Q150 90 199 85L238 77 230 85 262 81 250 89 203 97 195 111 157 114 148 120H111ZM269 78L320 81 341 90 360 91V105L324 108 302 92 261 85Z" fill="#4b9d9e"/>'+
+  '<ellipse cx="183" cy="70" rx="174" ry="30" transform="rotate(-14 183 70)" fill="none" stroke="#e4ffff" stroke-dasharray="3 6" opacity=".75"/>'+
+  '<g transform="translate(167 59) rotate(-18)" stroke="#104465" stroke-width="2">'+
+  '<path d="M-79 8H99" stroke="#d9f5f9" stroke-width="5"/>'+
+  [-89,34].map(x=>'<g transform="translate('+x+' -5)"><rect width="64" height="28" rx="2" stroke="#e7fbff" fill="#174774"/><path d="M0 14H64M16 0V28M32 0V28M48 0V28" stroke="#7ebadf" stroke-width="1"/></g>').join('')+
+  '<rect x="-18" y="-8" width="45" height="36" rx="4" fill="#d5f1f4"/><path d="M-18 18L25 10V27H-17Z" fill="#7cbdd3" stroke="none"/>'+
+  '<path d="M-32 -27Q2 17 36 -27Z" fill="#eaffff"/><path d="M-32 -27L3 -47 36 -27M3 -47V-27" stroke-width="1.2" stroke="#e2fbff" fill="none"/><circle cx="3" cy="-47" r="3" fill="#fff"/>'+
+  '<path d="M-32 -27H36" stroke="#f7be66" stroke-width="3"/></g>';
+ }else{
+  elements+='<g stroke="#c2eaff" opacity=".38" stroke-width=".7">';
+  for(let j=-2;j<15;j++) elements+='<path d="M'+(j*32)+' 42l-130 80 M'+(j*32)+' 42l130 80"/>';
+  elements+='</g>';
+  const blocks=[[17,92,21],[344,94,29],[82,79,40],[126,84,22],[163,89,65],[224,93,48],[289,93,32],[47,124,50],[102,122,27],[194,124,50],[253,116,25],[321,124,55]];
+  for(const [x,y,h] of blocks){
+   elements+='<g transform="translate('+x+' '+y+')" stroke="#c2eeff" stroke-width="1" stroke-linejoin="round"><path d="M-21 0V-'+h+'l21 10v'+h+'Z" fill="#417eb5"/><path d="M21 0V-'+h+'l-21 10v'+h+'Z" fill="#164d81"/><path d="M-21 -'+h+'l21 -10 21 10 -21 10Z" fill="#a4d6f6"/>';
+   for(let k=5;k<h;k+=6)elements+='<path d="M-17 '+(2-k)+'l14 6 M4 '+(8-k)+'l13 -6" stroke-width="2" stroke-dasharray="1 4" opacity=".84"/>';
+   elements+='</g>';
+  }
+  elements+='<g fill="none" stroke="#ecfcff" stroke-width="1.3"><path d="M55 38L112 21 163 24 224 45 273 22 307 36" stroke-dasharray="3 4"/></g>';
+  for(const [x,y] of [[55,38],[112,21],[163,24],[224,45],[273,22],[307,36]])elements+=star(x,y,6,.28)+star(x,y,2.8,1);
+ }
+ return '<svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" fill="none"><defs><linearGradient id="'+id+'" x2=".88" y2="1"><stop stop-color="'+dark+'"/><stop offset="1" stop-color="'+light+'"/></linearGradient></defs><rect width="360" height="120" fill="url(#'+id+')"/>'+elements+'</svg>';
+}
 
 const areas = [
  {key:'A',image:'signal',name:['Visual Restoration & Semantic Communication','视觉复原与语义通信'],short:['Restoration & communication','视觉复原与语义通信'],purpose:['Recover signals','恢复有效信号'],topics:['Signal separation, image and video restoration, compression and transmission','信号分离、图像与视频复原、压缩与传输']},
@@ -141,28 +207,18 @@ $('paper-list').addEventListener('click',e=>{
  window.scrollBy({top:next.getBoundingClientRect().top-top,behavior:'instant'});
 });
 role.onchange=field.onchange=showPapers;
-$('guidance').onclick=()=>{
- const b=$('guidance');
- setOpen(b,!expanded(b));
- $('policies').hidden=!expanded(b);
- if(expanded(b))$('policies').scrollIntoView({block:'nearest'});
-};
-$('nav').querySelector('a[href="#join"]').onclick=()=>{
- setOpen($('guidance'),true);
- $('policies').hidden=false;
-};
 function render(){
  document.documentElement.lang=tr('en','zh-CN');
  headers.forEach(e=>e.innerHTML=tr(e.dataset.en,e.dataset.zh));
  $('query').placeholder=tr('Title, author or venue','标题、作者、期刊或会议');
  $('year').options[0].textContent=tr('All years','全部年份');
- showNews();showRoad();showPapers();showProjects();showHonors();
+ showNews();showRoad();showPapers();showProjects();
 }
 $('year').add(new Option('All years',''));
 Array.from(new Set(papers.map(p=>p.year))).sort((a,b)=>b-a).forEach(y=>$('year').add(new Option(y,y)));
 $('year').onchange=showPapers;
 $('query').oninput=showPapers;
-for (const [name,fn] of Object.entries({news:showNews,project:showProjects,honor:showHonors})){
+for (const [name,fn] of Object.entries({news:showNews,project:showProjects})){
  const button=$(name+'-button');
  button.onclick=()=>{
   setOpen(button,!expanded(button));
@@ -204,7 +260,7 @@ function highlight(){
 }
 window.addEventListener('scroll',highlight,{passive:true});
 render(); highlight();
-const legacy={'about-me':'about','-news':'news','-publications':'publications','-publications-corresponding-authorequal-contribution':'publications','-honors-and-awards':'honors','-selected-honors-and-awards':'honors','-projects':'projects','-educations':'biography','-internships':'biography'};
+const legacy={'about-me':'about','-news':'news','-publications':'publications','-publications-corresponding-authorequal-contribution':'publications','honors':'biography','-honors-and-awards':'biography','-selected-honors-and-awards':'biography','-projects':'projects','-educations':'biography','-internships':'biography'};
 const target=legacy[location.hash.slice(1)];
 if(target)$(target).scrollIntoView();
 
@@ -228,10 +284,10 @@ function drawSurface(){
   for(let col=-1;col<=cols+1;col++){
    const x=(col+0.45*Math.sin(7*z)+2.6*z)/cols;
    const t=x+.16*z;
-   const left=.155*bell(x,-.045+.21*z,.12+.05*z);
+   const left=.115*bell(x,-.045+.21*z,.12+.05*z);
    const middle=.305*bell(t,.78,.135);
    const right=.68*bell(x,1.02+.06*Math.sin(z*5)-.14*z,.14+.03*z);
-   const y=h*(.938+z*.39-(left+middle+right+.065*Math.sin(12*t+3*z))*(mobile ? .22 : 1));
+   const y=h*(.938+z*.39-(left+middle+right+.065*Math.sin(12*t+3*z))*(mobile ? .15 : 1));
    const r=(.93+z*.52)*(mobile ? .78 : 1);
    g.moveTo(w*x+r,y);g.arc(w*x,y,r,0,Math.PI*2);
   }
