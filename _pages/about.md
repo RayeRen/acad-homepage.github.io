@@ -22,7 +22,9 @@ Hi there! I am a Research Intern at **Apple Machine Learning Research (MLR)**, C
 {% include profile-links.html %}
 
 # 🔥 News
-- *2026.12*: 🎉🎉 Three of our papers were accepted at **ICLR 2027**! I’m the first author of [Hedging as Confidence](https://openreview.net/forum?id=0qwgjSHZzV) and a co-author of [Latent World Models Should Plan with Distances Along the Latent Manifold](https://openreview.net/forum?id=7Hj6NN2ymu) and [Rethinking the Evaluation of Training Data Attribution in Generative Models](https://openreview.net/forum?id=U42YXhYvh0).
+- *2026.12*: 🎉🎉 One paper is accepted by **ICLR 2027** — Hedging as Confidence: Measuring and Improving Linguistic Uncertainty in LLMs.
+- *2026.12*: 🎉🎉 One paper is accepted by **ICLR 2027** — Latent World Models Should Plan with Distances Along the Latent Manifold.
+- *2026.12*: 🎉🎉 One paper is accepted by **ICLR 2027** — Rethinking the Evaluation of Training Data Attribution in Generative Models.
 - *2026.09*: 🎉🎉 One paper is accepted by **NeurIPS 2026** — Revealing Epistemic Uncertainty in MLLMs via Causal-Invariant Masking.
 - *2026.05*: 🚀🚀 I'm starting my Research Internship at **Apple Research**, Cambridge, UK!
 - *2026.05*: 🎉🎉 One paper is accepted by **ICML 2026** — Sample Margin-Aware Recalibration of Temperature Scaling.
